@@ -62,7 +62,7 @@ func TestJSONWithoutUnstableDependencies(t *testing.T) {
 
 func TestJSONWithTheRealityCheck(t *testing.T) {
 	m := metricsOf(module+"/core", 2, 0, 0, 0, 0.0, 0.0, model.ZoneOfPain)
-	m.PerceivedInstability = value(0.6)
+	m.PerceivedInstability = new(0.6)
 
 	output := reportOf(t, report.JSONFormat, all(m))
 

@@ -39,7 +39,7 @@ func TestCSVZones(t *testing.T) {
 func TestCSVWithTheRealityCheck(t *testing.T) {
 	m := metricsOf(module+"/core", 2, 1, 0, 0, 0.25, 0.0, model.MainSequence)
 	m.Package.Dir = "core"
-	m.PerceivedInstability = value(0.5)
+	m.PerceivedInstability = new(0.5)
 
 	output := reportOf(t, report.CSVFormat, all(m))
 

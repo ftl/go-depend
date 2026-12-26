@@ -143,8 +143,8 @@ func isConcreteInstantiation(instantiated *types.Named) bool {
 	if args.Len() == 0 {
 		return false
 	}
-	for i := range args.Len() {
-		if _, ok := args.At(i).(*types.TypeParam); ok {
+	for t := range args.Types() {
+		if _, ok := t.(*types.TypeParam); ok {
 			return false
 		}
 	}

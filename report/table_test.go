@@ -87,9 +87,9 @@ example.com/m/sub  aaa      0   0   0    0    0.00  0.00  0.00    0.00  -     -
 
 func TestTableWithTheRealityCheck(t *testing.T) {
 	stable := metricsOf(module+"/stable", 3, 0, 0, 0, 0.0, 0.5, model.MainSequence)
-	stable.PerceivedInstability = value(0.75)
+	stable.PerceivedInstability = new(0.75)
 	churning := metricsOf(module+"/churn", 0, 2, 0, 0, 1.0, 0.0, model.MainSequence)
-	churning.PerceivedInstability = value(0.25)
+	churning.PerceivedInstability = new(0.25)
 
 	assert.Equal(t, `PACKAGE  CA  CE  STD  EXT  I     A     A_EDGE  D     ZONE  SDP  PERCEIVED
 churn    0   2   0    0    1.00  0.00  0.00    0.00  -     -    0.25
@@ -103,8 +103,9 @@ func TestTableWithoutTheRealityCheck(t *testing.T) {
 	assert.NotContains(t, output, "PERCEIVED")
 }
 
+//go:fix inline
 func value(v float64) *float64 {
-	return &v
+	return new(v)
 }
 
 func TestTableWithoutPackages(t *testing.T) {
